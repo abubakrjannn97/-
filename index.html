@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="КиноЗал — современный кинотеатр с лучшими фильмами, удобным бронированием билетов и комфортными залами.">
+  <title>КиноЗал — Кинотеатр</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">🎬 Кино<span>Зал</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="movies.html">Фильмы</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedule.html">Расписание</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn-primary-cinema px-3 py-2" href="movies.html" style="border-radius:4px;">
+            <i class="bi bi-ticket-perforated me-1"></i>Купить билет
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="hero-content">
+          <div class="hero-badge">🔥 Премьера недели</div>
+          <h1>Дюна:<br>Часть Вторая</h1>
+          <div class="hero-meta">
+            <span class="rating">⭐ 8.6</span>
+            <span>Фантастика</span>
+            <span>166 мин</span>
+            <span>2024</span>
+          </div>
+          <p>Пол Атрейдес объединяется с Чани и фрименами, начиная войну против тех, кто уничтожил его семью.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#" class="btn-primary-cinema" onclick="event.preventDefault(); openBookingModal(1)">
+              <i class="bi bi-ticket-perforated"></i> Купить билет
+            </a>
+            <a href="movies.html" class="btn-outline-cinema">
+              <i class="bi bi-film"></i> Все фильмы
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOW PLAYING ===== -->
+<section>
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <h2 class="section-title">Сейчас <span>в прокате</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <a href="movies.html" class="btn-outline-cinema" style="font-size:0.85rem; padding:6px 16px;">
+        Все фильмы <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row" id="now-movies">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-section">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="50" data-suffix="+">0+</div>
+          <div class="stat-label">Фильмов в месяц</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="8">0</div>
+          <div class="stat-label">Комфортных залов</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="1200" data-suffix="+">0+</div>
+          <div class="stat-label">Мест</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number" data-target="100000" data-suffix="+">0+</div>
+          <div class="stat-label">Довольных зрителей</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMING SOON ===== -->
+<section style="background: #070710;">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <h2 class="section-title">Скоро <span>на экранах</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <a href="movies.html" class="btn-outline-cinema" style="font-size:0.85rem; padding:6px 16px;">
+        Смотреть все <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row" id="soon-movies">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== OUR HALLS ===== -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Наши <span>залы</span></h2>
+    <div class="section-divider"></div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-card">
+          <div class="feature-icon">🎬</div>
+          <h5>IMAX</h5>
+          <p>Экран 30м, звук Dolby Atmos</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-card">
+          <div class="feature-icon">👓</div>
+          <h5>3D Зал</h5>
+          <p>Новейшие 3D очки в комплекте</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-card">
+          <div class="feature-icon">👑</div>
+          <h5>VIP Зал</h5>
+          <p>Кожаные кресла и обслуживание</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-card">
+          <div class="feature-icon">👨‍👩‍👧</div>
+          <h5>Семейный</h5>
+          <p>Специальные детские сеансы</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-card">
+          <div class="feature-icon">🔊</div>
+          <h5>Dolby</h5>
+          <p>Объёмный звук 7.1 Surround</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-card">
+          <div class="feature-icon">🍿</div>
+          <h5>Кафе-бар</h5>
+          <p>Попкорн, напитки и снеки</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section style="background: #070710;">
+  <div class="container">
+    <h2 class="section-title">Отзывы <span>зрителей</span></h2>
+    <div class="section-divider"></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="testimonial-text">«Лучший кинотеатр в городе! IMAX зал просто невероятный, звук и картинка на высшем уровне. Сервис отличный, всегда чисто и уютно.»</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">А</div>
+            <div>
+              <div class="author-name">Алишер К.</div>
+              <div class="author-role">Постоянный посетитель</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="testimonial-text">«Ходим сюда всей семьёй каждые выходные. VIP зал — это что-то особенное, кресла супер удобные, и никто не мешает смотреть кино.»</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">М</div>
+            <div>
+              <div class="author-name">Малика Т.</div>
+              <div class="author-role">Семейный посетитель</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars mb-2">★★★★☆</div>
+          <p class="testimonial-text">«Покупка билетов онлайн очень удобная. Выбираешь место, платишь — и всё! Больше не нужно стоять в очереди. Приду ещё обязательно!»</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">Д</div>
+            <div>
+              <div class="author-name">Давид Р.</div>
+              <div class="author-role">Новый посетитель</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROMO BANNER ===== -->
+<section>
+  <div class="container">
+    <div class="row align-items-center" style="background: linear-gradient(135deg, #1a0a2e 0%, #2e0a0a 100%); border-radius: 12px; padding: 40px; border: 1px solid var(--border);">
+      <div class="col-lg-8 mb-3 mb-lg-0">
+        <h3 style="font-weight:800; font-size:1.6rem;">Карта лояльности <span style="color:var(--gold)">КиноЗал</span></h3>
+        <p style="color:var(--text-muted); margin:10px 0 0;">Накапливайте баллы за каждый поход в кино и получайте бесплатные билеты. Скидки для студентов и пенсионеров каждый день!</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="about.html#contacts" class="btn-primary-cinema">
+          <i class="bi bi-card-checklist me-1"></i> Узнать подробнее
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">🎬 КиноЗал</div>
+        <p class="footer-desc">Современный кинотеатр с лучшей техникой, комфортными залами и широким выбором фильмов для всей семьи.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-telegram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">Навигация</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="movies.html">Фильмы</a></li>
+          <li><a href="schedule.html">Расписание</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="about.html#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-heading">Залы</div>
+        <ul class="footer-links">
+          <li><a href="#">IMAX Зал</a></li>
+          <li><a href="#">3D Зал</a></li>
+          <li><a href="#">VIP Зал</a></li>
+          <li><a href="#">Семейный</a></li>
+          <li><a href="#">Dolby Зал</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-heading">Контакты</div>
+        <div class="footer-contact-item">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>г. Ташкент, ул. Навои, 25</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-telephone-fill"></i>
+          <span>+998 71 123 45 67</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-envelope-fill"></i>
+          <span>info@kinozal.uz</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-clock-fill"></i>
+          <span>Ежедневно: 09:00 – 00:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 КиноЗал. Все права защищены. | Разработано с ❤️ для любителей кино</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modal-movie-title">Название фильма</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;" id="modal-movie-genre"></div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-4">
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">Выберите сеанс:</div>
+          <div class="d-flex flex-wrap gap-2" id="modal-times"></div>
+        </div>
+        <div class="screen-indicator mb-5"></div>
+        <div class="seat-grid" id="seat-grid"></div>
+        <div class="seat-legend mt-3">
+          <div class="seat-legend-item">
+            <div class="legend-box" style="background:#2a4a2a;"></div><span>Свободно</span>
+          </div>
+          <div class="seat-legend-item">
+            <div class="legend-box" style="background:var(--primary);"></div><span>Выбрано</span>
+          </div>
+          <div class="seat-legend-item">
+            <div class="legend-box" style="background:#3a3a3a;"></div><span>Занято</span>
+          </div>
+          <div class="seat-legend-item">
+            <div class="legend-box" style="background:#2a2a4a;"></div><span>VIP</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="border-top:1px solid var(--border); background:transparent;">
+        <div class="d-flex justify-content-between align-items-center w-100 flex-wrap gap-2">
+          <div style="font-size:0.9rem; color:var(--text-muted);">
+            Выбрано: <strong style="color:white;" id="selected-count">0 билетов</strong> |
+            Итого: <strong style="color:var(--gold);" id="ticket-price">0 сум</strong>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn-outline-cinema" data-bs-dismiss="modal" style="font-size:0.85rem; padding:8px 18px;">Отмена</button>
+            <button class="btn-primary-cinema" onclick="confirmBooking()" style="font-size:0.85rem; padding:8px 20px;">
+              <i class="bi bi-check-circle me-1"></i> Подтвердить
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
