@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотеатр "Синема"</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">🎬 Синема</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Главная</a></li>
+                <li><a href="#movies">Фильмы</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Добро пожаловать в кинотеатр "Синема"</h1>
+            <p>Лучшие фильмы в отличном качестве</p>
+        </section>
+
+        <section id="movies" class="movies-section">
+            <h2>Сейчас в кино</h2>
+            <div class="movies-grid" id="movies-container">
+                <!-- Фильмы будут добавлены через JavaScript -->
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>О нашем кинотеатре</h2>
+            <p>Мы предлагаем вам лучший кинопросмотр с комфортными залами и современным оборудованием.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Кинотеатр "Синема". Все права защищены.</p>
+    </footer>
+
+    <!-- Модальное окно покупки билета -->
+    <div id="ticket-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-movie-title">Покупка билета</h2>
+            <div class="seat-selection">
+                <div class="screen">ЭКРАН</div>
+                <div class="seats-container" id="seats-container"></div>
+            </div>
+            <div class="ticket-info">
+                <p>Выбрано мест: <span id="selected-count">0</span></p>
+                <p>Стоимость: <span id="total-price">0</span> ₽</p>
+            </div>
+            <button class="buy-btn" id="confirm-purchase">Купить билеты</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
